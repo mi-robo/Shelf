@@ -62,6 +62,39 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:col
 .tabs button{padding:8px 14px;border-radius:999px;font-weight:800;color:var(--muted);font-size:14px}
 .tabs button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
 
+/* ===== light theme: aurora ===== */
+:root[data-theme="light"]{--bg:#f6f3ff;--bg2:#fbfaff;--line:#e4dcf6;--muted:#6b5f8f;--want:#55497a;--card2:#f1ecfc;--violet:#8b5cf6}
+:root[data-theme="light"] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 38% at 0% 0%,rgba(255,79,139,.28),transparent 70%),
+  radial-gradient(55% 34% at 100% 6%,rgba(62,198,255,.30),transparent 70%),
+  radial-gradient(70% 40% at 50% 100%,rgba(139,92,246,.20),transparent 70%),
+  radial-gradient(40% 30% at 100% 60%,rgba(255,200,61,.10),transparent 70%)}
+:root[data-theme="light"] body::before{background:transparent}
+:root[data-theme="light"] header{background:rgba(250,248,255,.62);border-bottom:1px solid rgba(139,92,246,.10)}
+:root[data-theme="light"] .logo{background:linear-gradient(90deg,#1b1233,#3a2670);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="light"] .logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text}
+:root[data-theme="light"] .icon-btn,:root[data-theme="light"] .who,:root[data-theme="light"] .favbtn,
+:root[data-theme="light"] .bar2 input,:root[data-theme="light"] .bar2 select{background:rgba(255,255,255,.85);box-shadow:0 4px 14px -6px rgba(110,60,200,.25)}
+:root[data-theme="light"] .tabs button[aria-pressed="true"]{background:var(--grad);color:#fff;box-shadow:0 6px 16px -6px rgba(227,38,108,.55)}
+:root[data-theme="light"] .sec-title{font-weight:800}
+:root[data-theme="light"] .chip{background:rgba(255,255,255,.8)}
+:root[data-theme="light"] .chip[aria-pressed="true"]{background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;border:1.5px solid transparent;box-shadow:0 4px 12px -6px rgba(110,60,200,.35)}
+:root[data-theme="light"] .cont{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,rgba(227,38,108,.55),rgba(10,159,192,.55)) border-box;border:1.5px solid transparent;box-shadow:0 12px 28px -14px rgba(110,60,200,.45)}
+:root[data-theme="light"] .cont .pbar{background:#efe9fb}
+:root[data-theme="light"] .plus{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.18)}
+:root[data-theme="light"] .mini{background:#f1ecfc;color:#4a3d72}
+:root[data-theme="light"] .fab{color:#fff;box-shadow:0 12px 30px -6px rgba(227,38,108,.5),0 6px 18px -6px rgba(10,159,192,.45)}
+:root[data-theme="light"] .tile .cv{box-shadow:0 12px 24px -12px rgba(60,30,120,.45)}
+:root[data-theme="light"] .tile .cv.book{box-shadow:none}
+:root[data-theme="light"] .cv .ph{background:radial-gradient(120% 70% at 85% 0%,rgba(255,255,255,.22),transparent 60%),repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 10px,transparent 10px 22px),linear-gradient(165deg,color-mix(in srgb,var(--c) 75%,#2a1a4a) 0%,color-mix(in srgb,var(--c) 35%,#1a1030) 100%)}
+:root[data-theme="light"] .sheet{background:radial-gradient(80% 160px at 0% 0%,rgba(255,79,139,.10),transparent),radial-gradient(80% 160px at 100% 0%,rgba(62,198,255,.12),transparent),var(--bg2);box-shadow:0 -20px 50px -20px rgba(80,40,160,.35)}
+:root[data-theme="light"] .scrim{background:rgba(40,20,80,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+:root[data-theme="light"] .seg button[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
+:root[data-theme="light"] .f input,:root[data-theme="light"] .f select,:root[data-theme="light"] .f textarea{background:#fff}
+:root[data-theme="light"] .rseg button[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
+:root[data-theme="light"] .sbox{background:rgba(255,255,255,.9);box-shadow:0 8px 20px -12px rgba(110,60,200,.35)}
+:root[data-theme="light"] .sbox b{background:linear-gradient(90deg,#1b1233,#4a2f8a);-webkit-background-clip:text;background-clip:text;color:transparent}
+
 /* continue rail */
 .sec-title{font-family:var(--head);font-weight:500;font-size:15px;margin:22px 0 10px;display:flex;align-items:baseline;gap:8px}
 .sec-title small{font-family:var(--body);color:var(--muted);font-size:13px;font-weight:600}
@@ -108,6 +141,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:col
 .cv.book{background:none;overflow:visible;border-radius:0;container-type:inline-size}
 .cv.book .pages{position:absolute;top:3%;left:4%;right:0;bottom:0;border-radius:2px 7px 7px 2px;background:linear-gradient(90deg,#e6dec9,#fbf7ec 35%,#e2d9c2);box-shadow:0 8px 18px rgba(0,0,0,.4)}
 .cv.book .pages::after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.07) 2px 3px)}
+.swatches{display:flex;flex-wrap:wrap;gap:9px}.sw{width:30px;height:30px;border-radius:50%;border:2px solid transparent;padding:0;cursor:pointer;color:var(--mut,#aaa);font:700 12px system-ui;background:var(--card2,#2a2740)}.sw[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px var(--acc,#a78bfa)}
 .cv.book .face{position:absolute;top:0;left:0;right:3.5%;bottom:3%;border-radius:3px 8px 8px 3px;overflow:hidden;background:var(--bk);box-shadow:2px 0 6px rgba(0,0,0,.3)}
 .cv.book .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
 .cv.book .face::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8%;z-index:3;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.18) 60%,rgba(0,0,0,.2))}
@@ -775,13 +809,14 @@ let found=[];
 const KCOL={"Anime":"#ff6fa0","Animation":"#4fe9ff","Live action":"#d6d2ee","Manga":"#ffd0a1","Manhwa":"#ffb26b","Manhua":"#ffd166","Webtoon":"#6ff0b4","Novel":"#c0a6ff"};
 const kindColor=k=>KCOL[k]||"#c7c2e0";
 const BOOKCOL=["#7a1f2b","#1f3a5f","#2f5d3a","#7a5212","#4b2a5c","#1d4e4a","#6b2e1f","#2c2c34"];
+const BOOKPICK=["#c2185b","#e0457b","#d9480f","#e8a317","#2f9e44","#0f9d8a","#0891b2","#1d4ed8","#4338ca","#7c3aed","#a21caf","#7a1f2b","#1f3a5f","#2c2c34"];
 function hashStr(t){let h=0;for(const ch of String(t||""))h=(h*31+ch.codePointAt(0))>>>0;return h}
 function cover(i,small){
   const c=cat(i.cat);
   const tags=small?"":`<span class="tags"><span class="badge o" style="--b:${c.c};color:${c.c}">${c.short||c.label}</span>${i.kind&&KINDS[i.cat]&&i.kind!==(c.short||c.label)?`<span class="badge">${esc(i.kind)}</span>`:""}</span>`;
   const img=i.cover?`<img src="${esc(i.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
   if(i.cat==="book"){
-    const col=BOOKCOL[hashStr(i.title)%BOOKCOL.length];
+    const col=i.bookColor||BOOKCOL[hashStr(i.title)%BOOKCOL.length];
     return `<span class="cv book" style="--bk:${col}"><span class="pages"></span><span class="face"><span class="gen"><span class="orn">✦</span><span class="bt">${esc(i.title)}</span>${i.creator?`<span class="rule"></span><span class="ba">${esc(i.creator)}</span>`:""}</span>${img}</span>${tags}</span>`;
   }
   return `<span class="cv" style="--c:${c.c}">${img}${i.cover?"":`<span class="ph"><b>${esc(i.title)}</b></span>`}${tags}</span>`;
@@ -1030,6 +1065,7 @@ function drawEdit(){
     <div class="results" id="results">${found.map((r,k)=>`<button class="res" data-pick="${k}">${r.cover?`<img src="${esc(r.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`:`<span class="noimg"></span>`}<span>${esc(r.title)}${r.year?" ("+esc(r.year)+")":""}</span>${r.sub?`<span style="color:var(--muted);font-weight:500">${esc(r.sub)}</span>`:""}</button>`).join("")}</div>
   </div>
   <div class="f"><label for="eBy">Creator (writer, director, channel)</label><input id="eBy" value="${esc(d.creator)}" autocomplete="off" placeholder="e.g. Makoto Yukimura"></div>
+  ${c.id==="book"?`<div class="f"><span class="lbl">Cover color <small style="opacity:.6;font-weight:400">(when no photo)</small></span><div class="swatches">${[""].concat(BOOKPICK).map(x=>`<button type="button" class="sw${x?"":" auto"}" data-k="bkc" data-v="${x}" aria-pressed="${(d.bookColor||"")===x}" aria-label="${x||"Auto"}" style="${x?`background:${x}`:""}">${x?"":"A"}</button>`).join("")}</div></div>`:""}
   ${KINDS[c.id]?`<div class="f"><span class="lbl">Type</span><div class="seg">${KINDS[c.id].map(t=>`<button data-k="kind" data-v="${t}" aria-pressed="${d.kind===t}">${t}</button>`).join("")}</div></div>`:""}
   <div class="f"><span class="lbl">Status</span><div class="seg">${STATUS.map(x=>`<button data-k="status" data-v="${x.id}" aria-pressed="${x.id===d.status}">${x.label}</button>`).join("")}</div></div>
   ${c.seasons?`<div class="f"><span class="lbl">Does it have seasons?</span>
@@ -1114,6 +1150,7 @@ $("sheet").addEventListener("click",async e=>{
       else{draft.seasonEps=[];draft.season=0;draft.seasons=0;draft.ongoing=false}
     }
     if(k==="ongoing"){draft.ongoing=!draft.ongoing;if(draft.ongoing&&draft.seasonEps.length)draft.seasonEps[draft.seasonEps.length-1]=0;syncTotal(draft)}
+    if(k==="bkc")draft.bookColor=v;
     if(k==="kind")draft.kind=draft.kind===v?"":v;
     if(k==="status")draft.status=v;
     if(k==="where")draft.where=draft.where===v?"":v;
@@ -1206,7 +1243,7 @@ function hasMine(i){
 function copyToMine(i){
   const mine=mineList(),now=Date.now();
   const c={id:nid(),title:i.title,creator:i.creator||"",cat:i.cat,status:"want",cur:0,total:+i.total||0,rating:0,fav:false,
-    where:i.where||"",kind:i.kind||"",link:safe(i.link),cover:i.cover||"",note:"",added:now,updated:now};
+    where:i.where||"",kind:i.kind||"",bookColor:i.bookColor||"",link:safe(i.link),cover:i.cover||"",note:"",added:now,updated:now};
   if(i.useSeasons&&Array.isArray(i.seasonEps)&&i.seasonEps.length){
     c.useSeasons=true;c.sv=2;c.seasonEps=i.seasonEps.map(v=>+v||0);c.ongoing=!!i.ongoing;c.season=1;c.seasons=c.seasonEps.length;c.total=c.seasonEps[0]||0;
   }
@@ -1496,7 +1533,7 @@ $("addBtn").onclick=()=>edit(null);
 $("syncBtn").onclick=syncSheet;
 function setView(v){view=v;$("tLib").setAttribute("aria-pressed",v==="lib");$("tStats").setAttribute("aria-pressed",v==="stats");$("lib").hidden=v!=="lib";$("stats").hidden=v!=="stats";$("addBtn").hidden=readOnly||v!=="lib";render()}
 $("tLib").onclick=()=>setView("lib");$("tStats").onclick=()=>setView("stats");
-function applyTheme(t){document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="light"?"#f4f2fb":"#0c0a14"}
+function applyTheme(t){document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="light"?"#f6f3ff":"#0c0a14"}
 $("themeBtn").onclick=()=>{const t=document.documentElement.dataset.theme==="light"?"dark":"light";applyTheme(t);ls.set(KTHEME,t)};
 
 /* ================= start ================= */
