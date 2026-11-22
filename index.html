@@ -505,9 +505,14 @@ async function loadMine(){
   try{mineCache=JSON.parse(raw||"[]")}catch(e){mineCache=[]}
 }
 
+// Recent order: only big moments move a card up (added, finished, review written)
+function rk(i){return i.bump||Math.max(i.added||0,i.status==="reviewed"||i.status==="completed"?(i.doneAt||0):0)||i.updated||0}
 async function put(item){
   item.updated=Date.now();
   const i=all.findIndex(x=>x.id===item.id);
+  {const old=i>=0?all[i]:null,big=s=>s==="completed"||s==="reviewed";
+   const noteNow=String(item.note||"").trim(),noteOld=old?String(old.note||"").trim():"";
+   if(!old||old.deleted||(big(item.status)&&item.status!==old.status)||(noteNow&&noteNow!==noteOld))item.bump=item.updated;}
   if(i>=0)all[i]=item;else all.push(item);
   saveLocal();render();schedulePush();
 }
@@ -912,7 +917,7 @@ function renderGrid(){
   const s=$("sort").value;
   if(s==="rating")r.sort((a,b)=>(b.rating||0)-(a.rating||0)||b.updated-a.updated);
   else if(s==="title")r.sort((a,b)=>a.title.localeCompare(b.title));
-  else{r.sort((a,b)=>b.updated-a.updated);if(holdGrid&&Date.now()<holdUntil)byHold(r,holdGrid)}
+  else{r.sort((a,b)=>rk(b)-rk(a));if(holdGrid&&Date.now()<holdUntil)byHold(r,holdGrid)}
   $("grid").innerHTML=r.length?r.map(i=>`<div class="tile">
       <button data-a="edit" data-id="${i.id}" style="display:block;width:100%">${cover(i)}</button>
       <div class="trow"><div class="tt">${esc(i.title)}</div><button class="fav ${i.fav?"on":""}" data-a="fav" data-id="${i.id}" aria-label="Favorite" aria-pressed="${!!i.fav}">${i.fav?"♥":"♡"}</button></div>
