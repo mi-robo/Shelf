@@ -440,6 +440,8 @@ let rMode="month",rY=new Date().getFullYear(),rM=new Date().getMonth();
 /* ================= state ================= */
 let sharedName="";
 const SHARE=new URLSearchParams(location.search).get("u");
+const SHARE_OWNER=(new URLSearchParams(location.search).get("o")||"").replace(/[^A-Za-z0-9-]/g,"");
+const KLOGIN="omishelf.login";
 const readOnly=!!SHARE;
 const safe=u=>/^https?:\/\//i.test(u||"")?u:"";
 let all=[];                 // includes tombstones
@@ -557,6 +559,7 @@ async function pull(){
 }
 async function sync(){
   if(readOnly||!tok()||syncing)return;
+  if(!ls.get(KLOGIN))gh("/user").then(u=>{if(u&&u.login)ls.set(KLOGIN,u.login)}).catch(()=>{});
   syncing=true;dot("busy");
   try{
     await pull();saveLocal();render();
@@ -1263,12 +1266,19 @@ $("sheet").addEventListener("click",e=>{
   b.disabled=true;b.className="btn";b.style.flex="1";b.textContent="✓ Added to your Wanna list";
   toast("Added to your shelf");
 });
+async function sharedText(){
+  // Raw gist link first when the owner is known: it has no hourly limit. GitHub API as the backup.
+  if(SHARE_OWNER){
+    try{const r=await fetch("https://gist.githubusercontent.com/"+SHARE_OWNER+"/"+encodeURIComponent(SHARE)+"/raw/"+FILE+"?t="+Math.floor(Date.now()/60000));if(r.ok)return await r.text();}catch(e){}
+  }
+  const r=await fetch("https://api.github.com/gists/"+encodeURIComponent(SHARE),{headers:{"Accept":"application/vnd.github+json"}});
+  if(!r.ok)throw 0;
+  const g=await r.json();const f=g.files&&g.files[FILE];if(!f)throw 0;
+  return f.truncated?await (await fetch(f.raw_url)).text():f.content;
+}
 async function loadShared(){
   try{
-    const r=await fetch("https://api.github.com/gists/"+encodeURIComponent(SHARE),{headers:{"Accept":"application/vnd.github+json"}});
-    if(!r.ok)throw 0;
-    const g=await r.json();const f=g.files&&g.files[FILE];if(!f)throw 0;
-    let txt=f.content;if(f.truncated)txt=await (await fetch(f.raw_url)).text();
+    let txt=await sharedText();
     const arr=JSON.parse(txt||"[]");
     const pr=Array.isArray(arr)?arr.find(i=>i&&i.id==="__profile"):null;sharedName=pr&&pr.name?pr.name:"";
     normAll(arr);
@@ -1398,7 +1408,7 @@ function syncSheet(){
   <h2 style="margin-top:8px">Sync across devices</h2>
   ${on?`${lastErr?`<div class="tokerr">${esc(lastErr)}</div>`:""}<p class="hint">Connected to GitHub. Your shelf saves to a private Gist and syncs every time you change something or reopen the page.</p>
   <div class="f" style="margin-top:14px"><label for="shareLink">Share link for friends (read only)</label>
-    <input id="shareLink" readonly value="${esc(location.origin+location.pathname+"?u="+(ls.get(KGIST)||""))}">
+    <input id="shareLink" readonly value="${esc(location.origin+location.pathname+"?u="+(ls.get(KGIST)||"")+(ls.get(KLOGIN)?"&o="+ls.get(KLOGIN):""))}">
     <div class="hint">They see your covers, ratings, reviews and where to watch. They can’t edit.</div></div>
   <div class="actions"><button class="btn main" id="setShare">Copy share link</button></div>
   <div class="tip"><div class="tip-h"><span>NB</span>Read this please</div><b>Keep your token safe.</b> Copy it and save it in a notes app or password manager. You’ll need it when you switch to a new phone or browser. Never share it with anyone.</div>
