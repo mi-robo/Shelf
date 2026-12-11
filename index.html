@@ -1049,9 +1049,11 @@ $("sheet").addEventListener("click",e=>{if(e.target.closest("#xBtn"))closeSheet(
 $("scrim").onclick=closeSheet;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 
+const KLASTCAT="omishelf.lastcat";
+const lastCat=()=>{const v=ls.get(KLASTCAT);return CATS.some(c=>c.id===v)?v:"series"};
 function edit(id,toReview){
   const it=id?all.find(x=>x.id===id):null;
-  draft=it?{...it,seasonEps:it.seasonEps?[...it.seasonEps]:[],seasonDone:it.seasonDone?[...it.seasonDone]:[]}:{id:nid(),title:"",cat:fCat!=="all"?fCat:"series",status:"want",cur:0,total:0,rating:0,fav:false,where:"",creator:"",link:"",cover:"",note:"",added:Date.now(),_new:true};
+  draft=it?{...it,seasonEps:it.seasonEps?[...it.seasonEps]:[],seasonDone:it.seasonDone?[...it.seasonDone]:[]}:{id:nid(),title:"",cat:fCat!=="all"?fCat:lastCat(),status:"want",cur:0,total:0,rating:0,fav:false,where:"",creator:"",link:"",cover:"",note:"",added:Date.now(),_new:true};
   if(draft.useSeasons&&draft.seasonEps.length){
     const sn=draft.season||1,sd=draft.seasonDone||[];draft.curBy={};draft.curSet={};
     for(let k=1;k<sn;k++){if(sd[k-1]!=null){draft.curBy[k]=+sd[k-1];draft.curSet[k]=true}}
@@ -1223,7 +1225,7 @@ $("sheet").addEventListener("click",async e=>{
       d.seasonDone=d.seasonEps.map((v,k)=>{if(k>=sn-1||!cs[k+1])return null;const w=cb[k+1];return w!=null&&+w!==+v?+w:null});
       if(d.seasonDone.every(x=>x==null))delete d.seasonDone;
     }else delete d.seasonDone;
-    delete d._new;delete d.curBy;delete d.curSet;delete d._shown;closeSheet();put(d);toast("Saved");
+    if(d._new)ls.set(KLASTCAT,d.cat);delete d._new;delete d.curBy;delete d.curSet;delete d._shown;closeSheet();put(d);toast("Saved");
   }
 });
 
